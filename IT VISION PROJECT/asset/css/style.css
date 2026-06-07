@@ -1,0 +1,282 @@
+/* ================= GLOBAL ================= */
+:root {
+  --navy: #0b3d91;
+  --sky: #4fb0ff;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f4f8fc;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+body.bg-gradient {
+  background: linear-gradient(135deg, var(--navy), var(--sky));
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  background: linear-gradient(to right, #007bff, #00c6ff);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  padding-left: 0;
+  font-weight: bold;
+}
+
+.navbar-brand img {
+  height: 65px;
+  margin-right: 4px;
+}
+
+.navbar-brand span {
+  font-weight: 600;
+  color: white;
+  font-size: 1.2rem;
+}
+
+.nav-link {
+  color: white;
+  font-weight: 500;
+}
+
+.nav-link.active,
+.nav-link:hover {
+  color: #fff !important;
+  text-decoration: underline;
+}
+
+/* ================= HERO SECTION ================= */
+.hero-section {
+  background: linear-gradient(to right, #e0f7ff, #f0faff);
+  padding: 80px 20px 20px;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+.lottie-animation,
+.dotlottie-animation {
+  max-width: 100%;
+  width: 400px;
+  height: 400px;
+  margin-bottom: -170px;
+}
+
+.animation-wrapper {
+  margin-bottom: -20px;
+}
+
+/* ================= BUTTONS ================= */
+.btn-primary {
+  background: linear-gradient(90deg, var(--navy), var(--sky));
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 15px rgba(11,61,145,0.2);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(79,176,255,0.4);
+  background: linear-gradient(to right, #0056b3, #0096cc);
+}
+
+/* ================= SIGNUP FORM ================= */
+.signup-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 90vh;
+}
+
+.form-box {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 400px;
+}
+
+.form-box h2 {
+  font-weight: bold;
+  margin-bottom: 30px;
+  color: #007bff;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px 10px 10px 5px;
+  font-size: 16px;
+  border: none;
+  border-bottom: 2px solid #ccc;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.input-group label {
+  position: absolute;
+  top: 10px;
+  left: 5px;
+  color: #999;
+  font-size: 16px;
+  pointer-events: none;
+  transition: 0.3s ease all;
+}
+
+/* Floating Label */
+.input-group input:focus ~ label,
+.input-group input:valid ~ label {
+  top: -15px;
+  left: 0;
+  font-size: 12px;
+  color: #007bff;
+}
+
+.input-group input:focus {
+  border-bottom: 2px solid #007bff;
+  outline: none;
+}
+
+/* Show/Hide Password Button */
+.show-pass {
+  position: absolute;
+  top: 50%;
+  right: 0.7rem;
+  transform: translateY(-50%);
+  font-size: .85rem;
+  color: var(--navy);
+}
+
+/* Inputs animation */
+.input-anim {
+  transition: all 0.2s ease;
+  border-radius: 12px;
+  background-color: rgba(255,255,255,0.8);
+}
+
+.input-anim:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 0 12px rgba(79,176,255,0.4);
+  border-color: var(--sky);
+}
+
+/* ================= FOOTER ================= */
+footer {
+  background: #007bff;
+  color: white;
+  padding: 5px 0;
+  margin-top: 50px;
+}
+
+/* ================= GLASS CARD ================= */
+.glass-card {
+  width: 380px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ================= ANIMATED WAVES ================= */
+.wave {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 12em;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 1000% 1000% 0 0;
+  animation: waveAnim 8s linear infinite;
+}
+
+.wave2 {
+  background: rgba(255, 255, 255, 0.08);
+  animation: waveAnim 12s linear infinite;
+  bottom: -1.5em;
+}
+
+.wave3 {
+  background: rgba(255, 255, 255, 0.06);
+  animation: waveAnim 16s linear infinite;
+  bottom: -3em;
+}
+
+@keyframes waveAnim {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 420px) {
+  .glass-card { width: 92%; }
+}
+
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.start-container {
+  flex: 1;
+  text-align: center;
+  padding: 120px 20px 60px;
+}
+
+.start-container h2 {
+  font-size: 2.3rem;
+}
+
+.start-container p {
+  max-width: 600px;
+  margin: 0 auto 30px;
+}
+
+.start-container .btn {
+  padding: 12px 30px;
+  font-size: 1.2rem;
+  border-radius: 8px;
+}
+
+.footer-section {
+  margin-top: auto;
+}
+
+.container {
+  flex: 1;
+}
+
+.footer-section {
+  background-color: #17AADF;
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+}

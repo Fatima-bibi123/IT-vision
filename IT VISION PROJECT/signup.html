@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact / Auth - AI Powered Mock Interview</title>
+  <link rel="icon" href="./asset/image/icon.jpeg">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="./asset/css/style.css">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+    .auth-card {
+      max-width: 400px;
+      margin: auto;
+      padding: 30px;
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .btn-primary {
+      background-color: #17AADF;
+      border-color: #17AADF;
+    }
+    .toggle-link {
+      color: #17AADF;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<!-- 🔵 Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="./asset/image/it logo.png" alt="Logo" height="60" class="me-2" />
+      <span class="fw-bold text-white">AI Mock Interview</span>
+    </a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link text-white active" href="./signup.html">Sign Up / Sign In</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="./index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="./start.html">Start Interview</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="./about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="./contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="./certificate.html">Certificate</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="./logout.html">logout</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- 🔵 Auth Section -->
+<section class="py-5">
+  <div class="container">
+    <div class="auth-card">
+      <h3 id="form-title" class="text-center text-primary mb-4">Sign Up</h3>
+
+      <!-- Signup Form -->
+      <form id="signup-form">
+        <div class="mb-3">
+          <input type="text" class="form-control" placeholder="Full Name" required>
+        </div>
+        <div class="mb-3">
+          <input type="email" class="form-control" placeholder="Email" required>
+        </div>
+        <div class="mb-3">
+          <input type="password" class="form-control" placeholder="Password" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 mb-2">Sign Up</button>
+        <p class="text-center">Already have an account? <span class="toggle-link" onclick="toggleForm()">Sign In</span></p>
+      </form>
+
+      <!-- Signin Form -->
+      <form id="signin-form" style="display:none;">
+        <div class="mb-3">
+          <input type="email" class="form-control" placeholder="Email" required>
+        </div>
+        <div class="mb-3">
+          <input type="password" class="form-control" placeholder="Password" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 mb-2">Sign In</button>
+        <p class="text-center">Don't have an account? <span class="toggle-link" onclick="toggleForm()">Sign Up</span></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 🔵 Footer -->
+<footer class="footer-section py-2" style="background-color:#17AADF; color: white;">
+  <div class="container">
+    <div class="row text-center text-md-start">
+      <div class="col-md-4 mb-4">
+        <h5 class="text-uppercase mb-3">About Us</h5>
+        <p>AI Powered Mock Interview helps you prepare for real-world interviews with intelligent, AI-generated questions and instant feedback to boost your confidence.</p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h5 class="text-uppercase mb-3">Contact</h5>
+        <p><i class="fas fa-phone-alt"></i> +123 456 7890</p>
+        <p><i class="fas fa-envelope"></i> support@aimockinterview.com</p>
+        <p><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h5 class="text-uppercase mb-3">Follow Us</h5>
+        <a href="#" class="me-3 text-white"><i class="fab fa-facebook fa-lg"></i></a>
+        <a href="#" class="me-3 text-white"><i class="fab fa-twitter fa-lg"></i></a>
+        <a href="#" class="me-3 text-white"><i class="fab fa-instagram fa-lg"></i></a>
+        <a href="#" class="me-3 text-white"><i class="fab fa-linkedin fa-lg"></i></a>
+        <a href="#" class="me-3 text-white"><i class="fab fa-github fa-lg"></i></a>
+      </div>
+    </div>
+    <div class="text-center pt-3 border-top border-light">
+      <small>&copy; 2025 AI Powered Mock Interview. All rights reserved.</small>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Toggle Signup/Signin
+  function toggleForm() {
+    const signupForm = document.getElementById('signup-form');
+    const signinForm = document.getElementById('signin-form');
+    const title = document.getElementById('form-title');
+
+    if(signupForm.style.display === "none") {
+      signupForm.style.display = "block";
+      signinForm.style.display = "none";
+      title.textContent = "Sign Up";
+    } else {
+      signupForm.style.display = "none";
+      signinForm.style.display = "block";
+      title.textContent = "Sign In";
+    }
+  }
+
+  // Simulate form submission
+  document.getElementById('signin-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    // After sign in redirect to index page
+    window.location.href = "index.html";
+  });
+
+  document.getElementById('signup-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    alert("Account created! Please Sign In.");
+    toggleForm();
+  });
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interview - AI Powered Mock Interview</title>
+  <link rel="icon" href="./asset/image/icon.jpeg">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="./asset/css/style.css" />
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    footer {
+      background-color: #17AADF;
+      color: white;
+    }
+
+    nav.navbar {
+      background-color: #17AADF;
+    }
+  </style>
+</head>
+<body>
+
+<!-- 🔷 Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="./asset/image/it logo.png" alt="Logo" height="50" class="me-2" />
+      <span class="fw-bold text-white">AI Mock Interview</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link text-white" href="signup.html">Sign Up</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link text-white active" href="interview.html">Start Interview</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="certificate.html">Certificate</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="./logout.html">logout</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- 🔵 Interview Section -->
+<main class="container mt-5 text-center">
+  <h2 class="fw-bold text-primary mb-4">Mock Interview Practice</h2>
+
+  <!-- Select Role -->
+  <div class="mb-4">
+    <label for="roleSelect" class="form-label fw-semibold">Select Job Role:</label>
+    <select id="roleSelect" class="form-select w-50 mx-auto">
+      <option value="general">General</option>
+      <option value="frontend">Frontend Developer</option>
+      <option value="data">Data Analyst</option>
+      <option value="designer">UI/UX Designer</option>
+    </select>
+  </div>
+
+  <!-- Start Button -->
+  <button class="btn btn-primary btn-lg mb-4" onclick="startInterview()">Start Practice</button>
+
+  <!-- Question Box -->
+  <div id="questionBox" class="fs-5 fw-semibold p-4 border rounded mx-auto" style="max-width: 700px; background: white; box-shadow: 0 0 10px rgba(0,0,0,0.1); min-height: 80px;">
+    <!-- Question will appear here -->
+  </div>
+
+  <!-- Answer Box -->
+  <div class="mt-4" style="max-width: 700px; margin: auto;">
+    <textarea id="answerBox" class="form-control" rows="5" placeholder="Write your answer here..." disabled></textarea>
+  </div>
+
+  <!-- Next Button -->
+  <div class="mt-3">
+    <button id="nextBtn" class="btn bg-info d-none" onclick="nextQuestion()">Next Question</button>
+  </div>
+</main>
+
+<!-- 🔵 Footer -->
+<footer class="footer-section py-2">
+  <div class="container">
+    <div class="row text-center text-md-start">
+      
+      <!-- About -->
+      <div class="col-md-4 mb-4">
+        <h5 class="text-uppercase mb-3">About Us</h5>
+        <p>AI Powered Mock Interview helps you prepare for real-world interviews with intelligent, AI-generated questions and instant feedback to boost your confidence.</p>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-md-4 mb-4">
+        <h5 class="text-uppercase mb-3">Contact</h5>
+        <p><i class="fas fa-phone-alt icon-color"></i> +123 456 7890</p>
+        <p><i class="fas fa-envelope icon-color"></i> support@aimockinterview.com</p>
+        <p><i class="fas fa-map-marker-alt icon-color"></i> Karachi, Pakistan</p>
+      </div>
+
+      <!-- Social Media -->
+      <div class="col-md-4 mb-4">
+        <h5 class="text-uppercase mb-3">Follow Us</h5>
+        <a href="#" class="me-3 text-white"><i class="fab fa-facebook fa-lg"></i></a>
+        <a href="#" class="me-3 text-white"><i class="fab fa-twitter fa-lg"></i></a>
+        <a href="#" class="me-3 text-white"><i class="fab fa-instagram fa-lg"></i></a>
+        <a href="#" class="me-3 text-white"><i class="fab fa-linkedin fa-lg"></i></a>
+        <a href="#" class="me-3 text-white"><i class="fab fa-github fa-lg"></i></a>
+      </div>
+
+    </div>
+
+    <div class="text-center pt-3 border-top border-light">
+      <small>&copy; 2025 AI Powered Mock Interview. All rights reserved.</small>
+    </div>
+  </div>
+</footer>
+
+<!-- JS Script -->
+<script>
+  const questionBank = {
+    general: [
+      "Tell me about yourself.",
+      "What are your strengths and weaknesses?",
+      "Why should we hire you?",
+      "Describe a time you worked in a team.",
+      "How do you handle conflict at work?"
+    ],
+    frontend: [
+      "What is the difference between React and Angular?",
+      "How do you manage state in a React app?",
+      "Explain the CSS box model.",
+      "What are your favorite frontend tools or libraries?",
+      "How do you ensure your websites are accessible?"
+    ],
+    data: [
+      "What is data normalization?",
+      "How do you handle missing data in a dataset?",
+      "What tools have you used for data analysis?",
+      "Explain the difference between supervised and unsupervised learning?",
+      "What is the role of SQL in data analytics?"
+    ],
+    designer: [
+      "How do you approach a new design project?",
+      "What is the difference between UX and UI?",
+      "Which design tools do you use most often?",
+      "How do you ensure your design is user-friendly?",
+      "What is a wireframe and why is it important?"
+    ]
+  };
+
+  let current = 0;
+  let questions = [];
+
+  function startInterview() {
+    const role = document.getElementById("roleSelect").value;
+    questions = questionBank[role] || questionBank.general;
+    current = 0;
+    showQuestion();
+    document.getElementById("nextBtn").classList.remove("d-none");
+    document.getElementById("answerBox").disabled = false;
+  }
+
+  function showQuestion() {
+    const box = document.getElementById("questionBox");
+    const answer = document.getElementById("answerBox");
+
+    if (current < questions.length) {
+      box.innerText = questions[current];
+      answer.value = "";
+    } else {
+      box.innerText = "✅ Interview complete. Great job!";
+      answer.value = "";
+      document.getElementById("nextBtn").classList.add("d-none");
+      document.getElementById("answerBox").disabled = true;
+    }
+  }
+
+  function nextQuestion() {
+    current++;
+    showQuestion();
+  }
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
